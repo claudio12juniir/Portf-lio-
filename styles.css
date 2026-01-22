@@ -1,0 +1,321 @@
+* { 
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html { 
+    scroll-behavior: smooth;
+}
+
+:root {
+    --cor-primaria: #0A74DA;
+    --cor-secundaria: #042A5C;
+    --cor-fundo: #F4F4F4;
+    --cor-texto: #FFFFFF;
+
+    /* variáveis que estavam faltando */
+    --vidro: rgba(255, 255, 255, 0.2);
+    --claro: #FFFFFF;
+}
+
+body {
+    background-image: url("./img/ft1.png");
+    background-size: cover;
+    background-position: center;
+    color: var(--cor-texto);
+}
+
+/* ====== NAV ====== */
+.navegacao {
+    position: fixed;
+    top: 0; 
+    background: rgba(0, 0, 0, 0.8);
+    width: 100%;
+    z-index: 100; 
+    padding: 1.5rem;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.menu-left,
+.menu-right {
+    color: white;
+    font-size: 0.9rem;
+}
+
+.menu {
+    display: flex;
+    justify-content: center;
+    list-style: none; 
+    gap: 3rem;
+}
+
+.menu-link {
+    text-decoration: none;
+    color: var(--cor-fundo); 
+    font-weight: 500; 
+    position: relative;
+    padding: 0.5rem 0; 
+    display: inline-block;  /* ajuda no alinhamento */
+}
+
+.menu-link::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;                 /* centraliza */
+    transform: translateX(-50%);
+    height: 2px;
+    width: 0;
+    background: var(--cor-texto);
+    transition: width 0.4s ease;
+}
+
+.menu-link:hover::after {
+    width: 100%;               /* expande certinho */
+}
+
+/* ====== ESTILO ESPECÍFICO PARA INSTAGRAM E EMAIL ====== */
+
+/* estilo base para ambos */
+.social {
+    font-family: 'Poppins', sans-serif; /* escolha sua fonte */
+    font-weight: 600;
+    font-size: 0.5rem;
+    text-decoration: none;
+}
+
+/* instagram */
+.instagram {
+    font-size: 0.7rem;      /* diminui o tamanho */
+    text-decoration: none;  /* remove sublinhado */
+    color: #ffffff;         /* mantém branco */
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;          /* rosa Instagram */
+}
+
+.instagram:hover {
+  text-decoration: none;  /* garante SEM sublinhado */
+    color: #405a91;          /* cor ao passar o mouse */
+}
+
+/* email */
+.email {
+    font-size: 0.7rem;      /* diminui o tamanho */
+    text-decoration: none;  /* remove sublinhado */
+    color: #ffffff;         /* mantém branco */
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+}
+
+.email:hover {
+    text-decoration: none;  /* garante SEM sublinhado */
+    color: #405a91;
+}
+
+/* ====== CABEÇALHO ====== */
+
+.cabecalho {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column; 
+} 
+
+.foto-perfil { 
+    width: 300px;
+    height: 300px;
+    align-items: center;
+    box-shadow: 0 4px 8px #0921be33;
+    border-radius: 50%;
+    border: 5px solid var(--vidro); 
+    animation: flutuar 5s ease-in-out infinite;
+}
+
+h1 { 
+    font-size: 2rem;
+    color: var(--cor-fundo);
+    font-weight: bold;
+    margin: 20px; 
+    align-items: center;
+    text-align: center;
+}
+
+.cabecalho-sub-titulo {
+    font-size: 1rem;
+    color: var(--cor-fundo);
+    margin-top: 10px;
+    text-align: center;
+}
+
+/* ====== SOBRE ====== */
+
+.sobre { 
+    padding: 6rem 2rem;
+}
+
+.sobre-titulo {
+    font-size: 2rem; 
+    color: var(--claro);
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.sobre-caixa { 
+    padding: 2rem; 
+    max-width: 800px; 
+    margin: 0 auto; 
+    border-radius: 16px;
+    border: 1px solid var(--vidro);
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.sobre-paragrafo { 
+    text-align: center;
+    font-size: 1rem;
+}
+
+/* ====== PROJETOS ====== */
+
+.projetos { 
+    padding: 6rem 2rem; 
+}
+
+.projetos-titulo { 
+    font-size: 2rem; 
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.projetos-caixa {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.projeto-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    border: 1px solid var(--vidro);
+    overflow: hidden;
+    transition: all 0.5s ease;
+    cursor: pointer; 
+}
+
+.projeto-imagem {
+    height: 150px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.projeto-card:hover {
+    box-shadow: 0 10px 20px rgba(79,70,229, 0.3);
+    transform: translateY(-10px) scale(1.03);
+}
+
+.caixa-textos-projeto {
+    padding: 1.5rem;
+}
+
+.paragrafo-projetos {
+    color: rgba(226, 232, 240, 0.8);
+    line-height: 1.25rem;
+}
+
+.info-projetos {
+    margin-bottom: 5px;
+}
+
+/* ====== CONTATO ====== */
+
+.contatos { 
+    padding: 6rem 2rem;
+}
+
+.contato-titulo {
+    text-align: center; 
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+}
+
+.formulario-contato {
+    max-width: 600px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(5px);
+    padding: 2rem;
+    border: 1px solid var(--vidro);
+    border-radius: 16px;
+}
+
+.campo-form { 
+    width: 100%;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--vidro);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--cor-fundo);
+    outline: none;
+}
+
+.campo-form:focus {
+    border-color: rgb(17, 72, 212);
+    box-shadow: 0 0 5px rgb(43, 102, 239);
+}
+
+.grupo-form { 
+    margin-bottom: 1.5rem;
+}
+
+.botao-form {
+    color:#F4F4F4;
+    background: linear-gradient(90deg, #0A74DA, #042A5C);
+    padding: 1rem 2rem; 
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    transition: 0.5s ease; 
+}
+
+.botao-form:hover {
+    transform: translateY(-4px);
+}
+
+/* ====== FUNDO COM PARTÍCULAS ====== */
+
+.particulas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.5;
+    background:
+        radial-gradient(circle at 10% 20%, var(--cor-secundaria) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, var(--cor-fundo) 0%, transparent 20%), 
+        var(--cor-texto);
+}
+
+/* ====== ANIMAÇÃO ====== */
+
+@keyframes flutuar {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px); 
+    }
+}

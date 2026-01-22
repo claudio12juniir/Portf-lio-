@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Claudio Jr. | Portfólio</title>
+</head>
+
+<body>
+    
+    <nav class="navegacao">
+
+    <div class="menu-left">
+    <a href="mailto:teclasjunior01@gmail.com" class="contato-left email">teclasjunior01@gmail.com</a>
+</div>
+
+<ul class="menu">
+    <li><a href="#inicio" class="menu-link">Início</a></li>
+    <li><a href="#sobre" class="menu-link">Sobre</a></li>
+    <li><a href="#projetos" class="menu-link">Projetos</a></li>
+    <li><a href="#contato" class="menu-link">Contato</a></li>
+</ul>
+
+<div class="menu-right">
+    <a href="https://instagram.com/claudiojr_music" target="_blank" class="contato-right instagram">@claudiojr_music</a>
+</div>
+
+
+</nav>
+
+
+    <main id="inicio" class="cabecalho">
+         <div> 
+            <img src="./img/fotoperfil2.jpg" alt="Foto de Claudio Jr." class="foto-perfil"> 
+            <h1>CLAUDIO JR.</h1>
+            <p class="cabecalho-sub-titulo">Desenvolvedor Web Full Stack</p> 
+         </div>
+    </main>
+
+    <section id="sobre" class="sobre-mim">
+        <h2 class="sobre-titulo">Sobre Mim</h2>
+        <div class="sobre-caixa">
+             <p class="sobre-paragrafo">
+                Olá! Meu nome é Claudio Jr. tenho 19 anos e sou um desenvolvedor web full stack apaixonado por criar soluções digitais inovadoras. Com experiência em diversas tecnologias, estou sempre em busca de novos desafios para aprimorar minhas habilidades e contribuir para projetos impactantes.</p>
+             </p>
+        </div>
+    </section>
+
+    <section id="projetos" class="projetos">
+        <h2 class="projetos-titulo">Meus Projetos</h2>
+
+        <div class="projetos-caixa">
+
+            <div class="projeto-card">
+                <img src="./img/projeto1.png" alt="Imagem do Projeto 1" class="projeto-imagem">
+                <div class="caixa-textos-projeto">
+                    <h3 class="info-projetos"> Loja de Carros</h3>
+                    <p class="paragrafo-projetos"> Loja virtual moderna com animações suaves e design responsivo</p>
+                </div>
+            </div>
+
+            <div class="projeto-card">
+                <img src="./img/projeto2.png" alt="Imagem do Projeto 2" class="projeto-imagem">
+                <div class="caixa-textos-projeto">
+                    <h3 class="info-projetos"> Sistema de Gerenciamento de Tarefas</h3>
+                    <p class="paragrafo-projetos"> Aplicativo web para organizar e acompanhar tarefas diárias com interface intuitiva
+                    </p>
+                </div>
+            </div>
+
+
+
+        </div>
+    </section>  
+
+    <section id="contato" class="contatos">
+        <h2 class="contato-titulo">Contato</h2>
+
+        <form class="formulario-contato" id="formulario">
+            <div class="grupo-form"> 
+                <input placeholder="Nome" class="campo-form" id="nome">
+            </div>
+            <div class="grupo-form">
+                <textarea class="campo-form" placeholder="Digite sua Mensagem" rows="5" id="mensagem"></textarea> 
+            </div>
+
+            <button type="submit" class="botao-form">Enviar Mensagem</button>
+        </form>
+    </section>  
+
+    <script> 
+        const nome = document.getElementById('nome');
+        const mensagem = document.getElementById('mensagem');
+        const telefone = '5511977197350';
+
+        const texto = Ólá, meu nome é ${nome}. ${mensagem}';
+        const msgFormatada = encodeURIComponent(texto);
+        
+        const url = `https://whatsa.me/${telefone}/?t=${msgFormatada}`;
+
+        window.open(url, '_blank');
+
+    </script> 
+</body>
+                        
+</html>
